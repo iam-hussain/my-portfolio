@@ -1,5 +1,5 @@
 import { siteConfig } from '@/src/config/site'
-import { featuredProjects } from '@/lib/data/featured-projects'
+import { trophies } from '@/lib/data/trophies'
 
 const baseUrl = siteConfig.links.website
 
@@ -24,10 +24,7 @@ export function getPersonSchema() {
       addressRegion: 'Dubai',
       addressCountry: 'AE',
     },
-    nationality: {
-      '@type': 'Country',
-      name: 'India',
-    },
+    nationality: { '@type': 'Country', name: 'India' },
     knowsLanguage: ['en', 'ta', 'hi'],
     sameAs: [
       siteConfig.links.linkedin,
@@ -76,14 +73,8 @@ export function getPersonSchema() {
       url: 'https://www.synechron.com',
     },
     alumniOf: [
-      {
-        '@type': 'EducationalOrganization',
-        name: 'Arunai Engineering College',
-      },
-      {
-        '@type': 'EducationalOrganization',
-        name: 'Kumaran Polytechnic College',
-      },
+      { '@type': 'EducationalOrganization', name: 'Arunai Engineering College' },
+      { '@type': 'EducationalOrganization', name: 'Kumaran Polytechnic College' },
     ],
   }
 }
@@ -126,151 +117,117 @@ export function getBreadcrumbSchema() {
     '@type': 'BreadcrumbList',
     '@id': `${baseUrl}/#breadcrumb`,
     itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: baseUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'About',
-        item: `${baseUrl}/#about`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'Projects',
-        item: `${baseUrl}/#projects`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: 'Experience',
-        item: `${baseUrl}/#experience`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 5,
-        name: 'Skills',
-        item: `${baseUrl}/#skills`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 6,
-        name: 'Contact',
-        item: `${baseUrl}/#contact`,
-      },
+      { '@type': 'ListItem', position: 1, name: 'Home',     item: baseUrl                  },
+      { '@type': 'ListItem', position: 2, name: 'About',    item: `${baseUrl}/#about`      },
+      { '@type': 'ListItem', position: 3, name: 'Skills',   item: `${baseUrl}/#skills`     },
+      { '@type': 'ListItem', position: 4, name: 'Quests',   item: `${baseUrl}/#quests`     },
+      { '@type': 'ListItem', position: 5, name: 'Trophies', item: `${baseUrl}/#trophies`   },
+      { '@type': 'ListItem', position: 6, name: 'Arcade',   item: `${baseUrl}/#arcade`     },
+      { '@type': 'ListItem', position: 7, name: 'Comms',    item: `${baseUrl}/#comms`      },
     ],
   }
 }
 
 export function getCreativeWorkSchemas() {
-  return featuredProjects.map((project) => ({
+  return trophies.map((project) => ({
     '@context': 'https://schema.org',
     '@type': 'CreativeWork' as const,
+    '@id': `${baseUrl}/#trophy-${project.id}`,
     name: project.title,
-    description: project.summary,
-    url: `${baseUrl}/#projects`,
+    description: project.desc,
+    url: `${baseUrl}/#trophies`,
     author: { '@id': `${baseUrl}/#person` },
-    keywords: project.techStack.join(', '),
-    about: project.highlights,
-    abstract: project.impact,
+    keywords: project.stack.join(', '),
+    about: project.bullets,
+    abstract: project.reward,
     datePublished: '2024-01-01',
     inLanguage: 'en-US',
   }))
 }
 
 export function getOccupationalExperienceSchema() {
+  const roles = [
+    {
+      position: 1,
+      roleName: 'Lead — Technology',
+      startDate: '2024-12',
+      org: 'Synechron Technologies LLC (Client: Emirates NBD)',
+      location: 'Dubai, UAE',
+      description:
+        'Leading architecture of enterprise AI platform with multi-agent orchestration, shared AI SDKs, and governance guardrails for regulated banking.',
+    },
+    {
+      position: 2,
+      roleName: 'Software Engineer II',
+      startDate: '2021-06',
+      endDate: '2024-11',
+      org: 'Condé Nast Technology Lab',
+      location: 'Bangalore, India',
+      description:
+        'Built AI-driven personalization platform for The New Yorker, increasing engagement by 27%. Full-stack React/Next.js with GraphQL and Kubernetes.',
+    },
+    {
+      position: 3,
+      roleName: 'Software Developer',
+      startDate: '2020-02',
+      endDate: '2021-06',
+      org: 'HTC Global Services',
+      location: 'Chennai, India',
+      description:
+        'Microservice APIs for education platform serving 50K+ students. Serverless pipelines with AWS Lambda improving processing by 60%.',
+    },
+    {
+      position: 4,
+      roleName: 'Node JS Developer',
+      startDate: '2018-12',
+      endDate: '2020-01',
+      org: 'Develop Script LLC',
+      location: 'Chennai, India',
+      description:
+        'Real-time auction APIs with Node.js, Express, and Socket.IO. Redis Pub/Sub for bidding sync, payment + logistics integrations across e-commerce workflows.',
+    },
+  ] as const
+
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': `${baseUrl}/#experience`,
     name: 'Professional Experience',
-    description: 'Work experience of Jakir Hussain across AI platform engineering, full-stack development, and cloud-native systems.',
-    url: `${baseUrl}/#experience`,
-    numberOfItems: 5,
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        item: {
-          '@type': 'Role',
-          roleName: 'Lead — Technology',
-          startDate: '2024-12',
-          memberOf: {
-            '@type': 'Organization',
-            name: 'Synechron Technologies LLC (Client: Emirates NBD)',
-            location: 'Dubai, UAE',
-          },
-          description: 'Leading architecture of enterprise AI platform with multi-agent orchestration, shared AI SDKs, and governance guardrails for regulated banking.',
-        },
+    description:
+      'Work experience of Jakir Hussain across AI platform engineering, full-stack development, and cloud-native systems.',
+    url: `${baseUrl}/#quests`,
+    numberOfItems: roles.length,
+    itemListElement: roles.map((r) => ({
+      '@type': 'ListItem',
+      position: r.position,
+      item: {
+        '@type': 'Role',
+        roleName: r.roleName,
+        startDate: r.startDate,
+        ...('endDate' in r ? { endDate: r.endDate } : {}),
+        memberOf: { '@type': 'Organization', name: r.org, location: r.location },
+        description: r.description,
       },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        item: {
-          '@type': 'Role',
-          roleName: 'Software Engineer II',
-          startDate: '2021-06',
-          endDate: '2024-11',
-          memberOf: {
-            '@type': 'Organization',
-            name: 'Condé Nast Technology Lab',
-            location: 'Bangalore, India',
-          },
-          description: 'Built AI-driven personalization platform for The New Yorker, increasing engagement by 27%. Full-stack React/Next.js with GraphQL and Kubernetes.',
-        },
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        item: {
-          '@type': 'Role',
-          roleName: 'Software Developer',
-          startDate: '2020-02',
-          endDate: '2021-06',
-          memberOf: {
-            '@type': 'Organization',
-            name: 'HTC Global Services',
-            location: 'Chennai, India',
-          },
-          description: 'Microservice APIs for education platform serving 50K+ students. Serverless pipelines with AWS Lambda improving processing by 60%.',
-        },
-      },
-    ],
+    })),
   }
 }
 
 export function getStructuredDataGraph() {
-  const person = getPersonSchema()
-  const profilePage = getProfilePageSchema()
-  const webSite = getWebSiteSchema()
-  const breadcrumb = getBreadcrumbSchema()
-  const experience = getOccupationalExperienceSchema()
-  const projects = getCreativeWorkSchemas()
-
-  // Remove @context from individual schemas — the graph provides it
   const stripContext = <T extends Record<string, unknown>>(obj: T) => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { '@context': _context, ...rest } = obj
+    void _context
     return rest
   }
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      stripContext(person),
-      stripContext(profilePage),
-      stripContext(webSite),
-      stripContext(breadcrumb),
-      stripContext(experience),
-      ...projects.map(stripContext),
+      stripContext(getPersonSchema()),
+      stripContext(getProfilePageSchema()),
+      stripContext(getWebSiteSchema()),
+      stripContext(getBreadcrumbSchema()),
+      stripContext(getOccupationalExperienceSchema()),
+      ...getCreativeWorkSchemas().map(stripContext),
     ],
   }
-}
-
-/** @deprecated Use getStructuredDataGraph() for consolidated @graph output */
-export function getAllStructuredData() {
-  return [getStructuredDataGraph()]
 }

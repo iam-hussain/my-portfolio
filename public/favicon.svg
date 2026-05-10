@@ -1,9 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect width="128" height="128" rx="28" fill="#0f172a"/>
-  <!-- J with hook -->
-  <path d="M22 28h14v50c0 10-7 16-16 16-7 0-12-3-12-3l5-11s3 2 6 2c5 0 8-3 8-7V40H22V28z" fill="#38bdf8"/>
-  <!-- H -->
-  <path d="M54 28h12v24h22V28h12v64h-12V64H66v28H54V28z" fill="#e2e8f0"/>
-  <!-- Code bracket accent -->
-  <path d="M110 38l10 14-10 14" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="ball" cx=".35" cy=".3" r=".8">
+      <stop offset="0%" stop-color="#aef7ff"></stop>
+      <stop offset="35%" stop-color="#00f0ff"></stop>
+      <stop offset="80%" stop-color="#a972ff"></stop>
+      <stop offset="100%" stop-color="#ff3df0"></stop>
+    </radialGradient>
+    <linearGradient id="stick" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b6bb5"></stop>
+      <stop offset="100%" stop-color="#1a2143"></stop>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22305d"></stop>
+      <stop offset="100%" stop-color="#0d1224"></stop>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"></stop>
+      <stop offset="100%" stop-color="#03050d"></stop>
+    </linearGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f0ff"></stop>
+      <stop offset="50%" stop-color="#a972ff"></stop>
+      <stop offset="100%" stop-color="#ff3df0"></stop>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="b"></feGaussianBlur>
+      <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1" result="b"></feGaussianBlur>
+      <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="64" height="64" rx="14" fill="url(#bg)"></rect>
+
+  
+  <g opacity=".18" stroke="#243067" stroke-width="1">
+    <line x1="0" y1="22" x2="64" y2="22"></line>
+    <line x1="0" y1="42" x2="64" y2="42"></line>
+    <line x1="22" y1="0" x2="22" y2="64"></line>
+    <line x1="42" y1="0" x2="42" y2="64"></line>
+  </g>
+
+  
+  <circle cx="26" cy="22" r="14" fill="#00f0ff" opacity=".22" filter="url(#glow)"></circle>
+
+  
+  <ellipse cx="26" cy="50" rx="16" ry="4.5" fill="#000" opacity=".5"></ellipse>
+  <ellipse cx="26" cy="48" rx="15" ry="5" fill="url(#base)" stroke="#2a3870" stroke-width="1"></ellipse>
+  <ellipse cx="26" cy="46.5" rx="11" ry="3.2" fill="#0a0e1a" stroke="#324079" stroke-width=".8"></ellipse>
+
+  
+  <rect x="23.5" y="24" width="5" height="22" rx="2" fill="url(#stick)"></rect>
+  <rect x="23.5" y="24" width="1.6" height="22" rx="1" fill="#7d8bd6" opacity=".6"></rect>
+
+  
+  <circle cx="26" cy="22" r="10" fill="url(#ball)" filter="url(#softGlow)"></circle>
+  <circle cx="22.5" cy="18.5" r="3" fill="#fff" opacity=".55"></circle>
+  <circle cx="26" cy="22" r="10" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width=".8"></circle>
+
+  
+  <g filter="url(#softGlow)">
+    <circle cx="48" cy="24" r="6" fill="#ffc24a"></circle>
+    <circle cx="46.3" cy="22" r="2" fill="#fff" opacity=".55"></circle>
+    <circle cx="50" cy="40" r="6" fill="#ff3df0"></circle>
+    <circle cx="48.3" cy="38" r="2" fill="#fff" opacity=".55"></circle>
+  </g>
+
+  
+  <circle cx="10" cy="54" r="2" fill="#7cffa3" filter="url(#softGlow)"></circle>
+
+  
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="url(#border)" stroke-width="1.5" opacity=".9"></rect>
 </svg>

@@ -1,19 +1,17 @@
 {
   "name": "Jakir Hussain — AI Platform Engineer | LangChain, LangGraph, RAG",
-  "short_name": "Jakir Hussain",
+  "short_name": "JAKIR.EXE",
   "description": "Senior Full-Stack & AI Platform Engineer with 8+ years building enterprise AI platforms, multi-agent systems, RAG pipelines, and scalable cloud-native applications using Node.js, TypeScript, LangChain, and LangGraph.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0d0d0d",
-  "theme_color": "#2196f3",
+  "background_color": "#05060d",
+  "theme_color": "#00f0ff",
   "orientation": "portrait-primary",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "/favicon.svg",         "sizes": "any",      "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png",        "sizes": "192x192",  "type": "image/png",     "purpose": "any maskable" },
+    { "src": "/icon-512.png",        "sizes": "512x512",  "type": "image/png",     "purpose": "any maskable" },
+    { "src": "/apple-touch-icon.png","sizes": "180x180",  "type": "image/png",     "purpose": "any" }
   ],
   "categories": ["portfolio", "developer", "technology"],
   "lang": "en-US",

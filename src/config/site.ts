@@ -43,13 +43,14 @@ export const siteConfig = {
       'Open to senior engineering, AI platform, and full-stack opportunities, consulting, and product collaborations.',
   },
   navigation: {
-    home: '#home',
+    home: '#hero',
     main: [
-      { label: 'About', href: '#about' },
-      { label: 'Projects', href: '#projects' },
-      { label: 'Experience', href: '#experience' },
-      { label: 'Skills', href: '#skills' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'About',    href: '#about' },
+      { label: 'Skills',   href: '#skills' },
+      { label: 'Quests',   href: '#quests' },
+      { label: 'Trophies', href: '#trophies' },
+      { label: 'Arcade',   href: '#arcade' },
+      { label: 'Comms',    href: '#comms' },
     ],
   },
   socialIcons: [

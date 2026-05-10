@@ -1,20 +1,28 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Press_Start_2P, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import { siteConfig } from '@/src/config/site'
 import { metadataConfig } from '@/src/config/metadata'
-import { ThemeProvider } from '@/components/theme/theme-provider'
-import { getAllStructuredData } from '@/lib/seo/structured-data'
+import { getStructuredDataGraph } from '@/lib/seo/structured-data'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const spaceGrotesk = Space_Grotesk({
+  variable: '--font-space-grotesk',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const jetBrainsMono = JetBrains_Mono({
+  variable: '--font-jetbrains-mono',
   subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  display: 'swap',
+})
+
+const pressStart2P = Press_Start_2P({
+  variable: '--font-press-start-2p',
+  subsets: ['latin'],
+  weight: '400',
   display: 'swap',
 })
 
@@ -26,17 +34,25 @@ export const metadata: Metadata = {
   },
   description: metadataConfig.description,
   keywords: [...metadataConfig.keywords],
-  authors: [{ name: metadataConfig.author }],
+  authors: [{ name: metadataConfig.author, url: siteConfig.links.website }],
   creator: metadataConfig.author,
   publisher: metadataConfig.author,
   applicationName: `${siteConfig.personal.fullName} Portfolio`,
+  generator: 'Next.js',
   referrer: 'origin-when-cross-origin',
   openGraph: metadataConfig.openGraph,
   twitter: metadataConfig.twitter,
   robots: metadataConfig.robots,
   icons: {
-    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
-    apple: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    icon: [
+      // app/favicon.ico is auto-served at /favicon.ico, but declaring sizes helps crawlers.
+      { url: '/favicon.ico',  sizes: 'any',     type: 'image/x-icon'    },
+      { url: '/favicon.svg',  type: 'image/svg+xml' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png'       },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png'       },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: '/favicon.ico',
   },
   manifest: '/manifest.json',
   alternates: {
@@ -44,10 +60,15 @@ export const metadata: Metadata = {
   },
   category: 'Portfolio',
   classification: 'Personal Portfolio',
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
   other: {
     'profile:first_name': 'Jakir',
     'profile:last_name': 'Hussain',
-    'article:author': 'https://linkedin.com/in/iam-hussain',
+    'article:author': siteConfig.links.linkedin,
   },
 }
 
@@ -56,54 +77,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const structuredData = getAllStructuredData()
+  const structuredData = getStructuredDataGraph()
 
   return (
-    <html lang="en" className="dark scrollbar-theme" suppressHydrationWarning>
+    <html lang="en-US" suppressHydrationWarning>
       <head>
-        <meta name="format-detection" content="telephone=no" />
-
-        {/* Preconnect to external origins for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
         {/* AI/LLM discovery */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context (Summary)" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM Context (Full)" />
-        <meta property="ai:llms_txt" content="https://iam-hussain.site/llms.txt" />
-        <meta property="ai:llms_full_txt" content="https://iam-hussain.site/llms-full.txt" />
+        <meta property="ai:llms_txt"      content={`${siteConfig.links.website}/llms.txt`} />
+        <meta property="ai:llms_full_txt" content={`${siteConfig.links.website}/llms-full.txt`} />
 
-        {/* Structured data */}
-        {structuredData.map((data, i) => (
-          <script
-            key={i}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-          />
-        ))}
         <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var stored = localStorage.getItem('theme');
-                  var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
-                  document.documentElement.classList.remove('dark', 'light');
-                  document.documentElement.classList.add(theme);
-                } catch (e) {
-                  document.documentElement.classList.add('dark');
-                }
-              })();
-            `,
-          }}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} ${pressStart2P.variable} antialiased`}
       >
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   )

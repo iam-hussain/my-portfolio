@@ -9,20 +9,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: baseUrl,
       lastModified: now,
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'weekly',
       priority: 1,
+      images: [
+        `${baseUrl}/opengraph-image`,
+        `${baseUrl}/icon-512.png`,
+      ],
+    },
+    {
+      url: `${baseUrl}/jakir_hussain-ai-engineer.pdf`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/llms.txt`,
       lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.3,
+      changeFrequency: 'monthly',
+      priority: 0.4,
     },
     {
       url: `${baseUrl}/llms-full.txt`,
       lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.3,
+      changeFrequency: 'monthly',
+      priority: 0.4,
     },
   ]
 }
